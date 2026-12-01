@@ -3,6 +3,19 @@ function changeDetails() {
   alert(
     "Here you can buy anything from Bean's Cafe, Digitally from your home.",
   );
+  alert("To move forward Please enter your details asked in the following, ")
+
+  var name = prompt("Enter Your Name");
+  var age = prompt("Enter Your age");
+  var country = prompt("Enter you Country")
+  var MN = prompt("Enter Your Mobile-Number");
+  var EA = prompt("Enter your Email address");
+
+  document.getElementById("name").innerHTML = name;
+  document.getElementById("age").innerHTML = age;
+  document.getElementById("country").innerHTML = country;
+  document.getElementById("MN").innerHTML = MN;
+  document.getElementById("EA").innerHTML = EA;
 }
 
 function changePage(pageId) {

@@ -7,7 +7,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="style.css">
 </head>
-<body onload="changeDetails()">
+<body onclick="changeDetails()">
     <!--For the navigation bar on top-->
     <nav id="LBCMNav" class="navbar navbar-expand-sm navbar-dark bg-dark sticky-top">
         <span class="navbar-brand" style="color: orange;">☕Bean's Cafe☕</span>
@@ -97,7 +97,7 @@
                 <div class="card-body">
                     <div class="card-title">Waffles</div>
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAKYheERzNtPG9QJP5MLngxu5yQTf-Wlt_EpZhK2YlPQ&s=10">
-                    <p class="card-text">Yummy and Delicious</p>
+                    <p class="card-text">Crunchy & Flavourful</p>
                     <p class="cancelledPrize">Price: ₹400</p>
                     <p class="fixedPrize">Price: ₹299 only</p>
                     <button onclick="order(Veggie-Feast_Pizza)" class="btn btn-warning">Add to Cart</button>
@@ -120,10 +120,14 @@
 
     <section id="detailsPage" class="Page"> 
         <H3 style="color: navy;"><u><b>Personal Details</b></u>:- </H3>
-        <label>Name: </label><label></label><button onclick="Name()" class="btn btn-warning">Change my Name</button><br><br>
-        <label>Age: </label><label></label><button onclick="Age()" class="btn btn-warning">Change my Age</button><br><br>
-        <label>Mobile No. (or) email: </label><label></label><button onclick="MNOE()" class="btn btn-warning">Change this</button><br><br>
+        <label>Name:  </label><label id="name">Null</label><br><br>
+        <label>Age:  </label><label id="age">Null</label><br><br>
+        <label>Country:  </label><label id="country">Null</label><br><br>
+        <label>Mobile Number:  </label><label id="MN">Null</label><br><br>
+        <label>Email Address:  </label><label id="EA">Null</label><br><br>
     </section>
+
+
 </main>    
     
 

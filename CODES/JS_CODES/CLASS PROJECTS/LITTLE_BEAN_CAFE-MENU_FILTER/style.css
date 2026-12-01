@@ -50,6 +50,10 @@ button {
   text-decoration: none;
 }
 
+.btn {
+  text-decoration: none;
+}
+
 button:hover {
   background-color: orange;
   text-decoration: none;
