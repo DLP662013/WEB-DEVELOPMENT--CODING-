@@ -4,10 +4,14 @@ body {
   overflow-x: hidden;
 }
 
+.nav-link {
+  background-color: transparent;
+}
+
 .nav-link:hover {
   background-color: orange;
   color: black;
-  text-decoration: underline;
+    text-decoration: underline;
 }
 
 .navbar-brand {
@@ -15,7 +19,7 @@ body {
 }
 
 .nav-link.active {
-  background-color: red;
+  background-color: orange;
   color: black;
   text-decoration: underline;
 }
@@ -43,22 +47,38 @@ button {
   font-weight: 600;
   cursor: pointer;
   margin-bottom: 10px;
+  text-decoration: none;
 }
 
 button:hover {
   background-color: orange;
+  text-decoration: none;
+}
+
+.page {
+  display: none;
+}
+
+.Page {
+  display: none;
 }
 
 .page.active {
   display: block;
-  background-color: white;
+  background-color: orange;
   border-radius: 10px;
   margin: 10px 10px 10px 10px;
   padding: 10px 10px 10px 10px;
 }
 
-.page {
-  display: none;
+.Page.active {
+  display: block;
+  background-color: white;
+  border-radius: 10px;
+  margin: 10px 10px 10px 10px;
+  padding: 10px 10px 10px 10px;
+  color: black;
+  text-decoration: underline;
 }
 
 section {
@@ -75,17 +95,20 @@ main {
   color: navy;
   font-weight: 600;
   font-size: 20px;
+  text-decoration: none;
 }
 
 .card-text {
   color: black;
   font-weight: 600;
   font-size: 15px;
+  text-decoration: none;
 }
 
 .card {
   text-align: center;
   margin: 10px 10px 10px 10px;
+  text-decoration: none;
 }
 
 img {
