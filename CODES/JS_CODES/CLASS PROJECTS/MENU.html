@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Little Bean's Cafe</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f9f6f0;
+    }
+
+    nav {
+      background-color: #222;
+      padding: 12px 20px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-right: 15px;
+      padding: 6px 12px;
+      border-radius: 4px;
+    }
+
+    nav a.active {
+      background-color: orange;
+      color: black;
+      font-weight: bold;
+    }
+
+    .sidebar {
+      width: 220px;
+      float: left;
+      padding: 15px;
+      background-color: #eee6d8;
+      min-height: 100vh;
+    }
+
+    .sidebar button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      border: 1px solid #ccc;
+      background-color: white;
+      cursor: pointer;
+    }
+
+    .sidebar button.active {
+      background-color: orange;
+      font-weight: bold;
+    }
+
+    .content {
+      margin-left: 250px;
+      padding: 20px;
+    }
+
+    .food-item {
+      background-color: white;
+      border: 1px solid #ddd;
+      padding: 12px;
+      margin-bottom: 12px;
+      border-radius: 6px;
+    }
+
+    .category-tag {
+      font-size: 12px;
+      color: #666;
+      font-weight: bold;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+  </style>
+</head>
+<body onload="welcomeMessage()">
+
+  <nav>
+    <a href="#" class="nav-link active" onclick="showSection('menuSection', this)">Menu</a>
+    <a href="#" class="nav-link" onclick="showSection('ordersSection', this)">My Orders (<span id="count">0</span>)</a>
+    <a href="#" class="nav-link" onclick="showSection('aboutSection', this)">About</a>
+  </nav>
+
+  <div class="sidebar">
+    <h3>Food Categories</h3>
+    <button class="cat-btn active" onclick="filterFood('all', this)">All Foods</button>
+    <button class="cat-btn" onclick="filterFood('coffee', this)">Hot Coffee</button>
+    <button class="cat-btn" onclick="filterFood('cold', this)">Cold Drinks</button>
+    <button class="cat-btn" onclick="filterFood('snacks', this)">Snacks</button>
+    <button class="cat-btn" onclick="filterFood('desserts', this)">Desserts</button>
+  </div>
+
+  <div class="content">
+    <div id="menuSection" class="section active">
+      <h2 id="heading">All Foods</h2>
+      <div id="foodList"></div>
+    </div>
+
+    <div id="ordersSection" class="section">
+      <h2>My Orders</h2>
+      <ul id="orderList"></ul>
+    </div>
+
+    <div id="aboutSection" class="section">
+      <h2>About Little Bean's Cafe</h2>
+      <p>Simple digital menu made with HTML, CSS, and JavaScript.</p>
+    </div>
+  </div>
+
+  <script>
+    const foods = [
+      { name: "Cappuccino", category: "coffee", price: 150 },
+      { name: "Latte", category: "coffee", price: 160 },
+      { name: "Cold Coffee", category: "cold", price: 170 },
+      { name: "Mango Shake", category: "cold", price: 140 },
+      { name: "French Fries", category: "snacks", price: 110 },
+      { name: "Veg Sandwich", category: "snacks", price: 130 },
+      { name: "Chocolate Cake", category: "desserts", price: 160 },
+      { name: "Croissant", category: "desserts", price: 100 }
+    ];
+
+    let orders = [];
+
+    function welcomeMessage() {
+      alert("Welcome to Little Bean's Cafe!");
+    }
+
+    function displayFoods(items) {
+      const box = document.getElementById("foodList");
+      box.innerHTML = "";
+
+      for (let i = 0; i < items.length; i++) {
+        box.innerHTML += `
+          <div class="food-item">
+            <div class="category-tag">${items[i].category.toUpperCase()}</div>
+            <h4>${items[i].name} - ₹${items[i].price}</h4>
+            <button onclick="addOrder('${items[i].name}', ${items[i].price})">Add</button>
+          </div>
+        `;
+      }
+    }
+
+    function filterFood(selectedCategory, btn) {
+      const buttons = document.querySelectorAll(".cat-btn");
+      for (let i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove("active");
+      }
+      btn.classList.add("active");
+
+      showSection("menuSection", document.querySelector(".nav-link"));
+      document.getElementById("heading").innerText = btn.innerText;
+
+      if (selectedCategory === "all") {
+        displayFoods(foods);
+      } else {
+        const filtered = foods.filter(function(item) {
+          return item.category === selectedCategory;
+        });
+        displayFoods(filtered);
+      }
+    }
+
+    function showSection(sectionId, link) {
+      const links = document.querySelectorAll(".nav-link");
+      for (let i = 0; i < links.length; i++) {
+        links[i].classList.remove("active");
+      }
+      link.classList.add("active");
+
+      const sections = document.querySelectorAll(".section");
+      for (let i = 0; i < sections.length; i++) {
+        sections[i].classList.remove("active");
+      }
+      document.getElementById(sectionId).classList.add("active");
+    }
+
+    function addOrder(name, price) {
+      orders.push(name + " - ₹" + price);
+      document.getElementById("count").innerText = orders.length;
+
+      const list = document.getElementById("orderList");
+      list.innerHTML = "";
+      for (let i = 0; i < orders.length; i++) {
+        list.innerHTML += "<li>" + orders[i] + "</li>";
+      }
+    }
+
+    displayFoods(foods);
+  </script>
+</body>
+</html>
